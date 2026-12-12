@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Cursor } from "./components/Cursor";
+import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { getLenis, initSmoothScroll, ScrollTrigger, startReveals } from "./lib/motion";
 
 export default function App() {
   const [ready, setReady] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     initSmoothScroll();
@@ -30,9 +32,10 @@ export default function App() {
         Skip to content
       </a>
       <Cursor />
+      <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main id="main">
         <span id="top" />
-        <Hero ready={ready} onMenu={() => {}} />
+        <Hero ready={ready} onMenu={() => setMenuOpen(true)} />
       </main>
     </>
   );
