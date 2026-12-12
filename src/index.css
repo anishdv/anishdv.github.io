@@ -171,6 +171,102 @@ html:not(.has-cur) .cur {
   display: none;
 }
 
+/* Loader */
+.ldr {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px var(--gut) clamp(18px, 2.4vw, 36px);
+  background: var(--ink);
+  color: var(--paper);
+  will-change: transform;
+}
+
+.ldr-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 500 13px/1 var(--fm);
+  letter-spacing: 0.02em;
+  color: #f4f2ee9e;
+}
+
+.ldr-w {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ldr-w i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--acc);
+}
+
+.ldr-n {
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.ldr-bot {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vw, 24px);
+}
+
+.ldr-scr {
+  font: 500 13px/1 var(--fm);
+  letter-spacing: 0.12em;
+  color: var(--acc);
+}
+
+.ldr-bar {
+  height: 1px;
+  overflow: hidden;
+  background: #f4f2ee29;
+}
+
+.ldr-bar i {
+  display: block;
+  height: 100%;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: 0;
+}
+
+.ldr-word {
+  display: flex;
+  align-items: flex-start;
+  margin: 0 0 0 -0.04em;
+  padding-bottom: 0.04em;
+  overflow: hidden;
+  font: 100 clamp(96px, 24.5vw, 440px)/0.8 var(--f);
+  letter-spacing: -0.06em;
+  visibility: hidden;
+}
+
+.ldr-word.ok {
+  visibility: visible;
+}
+
+.ldr-word span {
+  display: inline-block;
+}
+
+.ldr-word sup {
+  margin: 0.32em 0 0 0.12em;
+  font-size: 0.14em;
+  line-height: 1;
+  vertical-align: baseline;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--acc);
+}
+
 /* Shared type and buttons */
 .h2 {
   margin: 0;
