@@ -58,8 +58,10 @@ export function Header({ menuOpen, setMenuOpen }: { menuOpen: boolean; setMenuOp
             onClick={() => setMenuOpen(!menuOpen)}
           >
             <span>{menuOpen ? "Close" : "Menu"}</span>
-            <i />
-            <i />
+            <span className="burger-ic" aria-hidden="true">
+              <i />
+              <i />
+            </span>
           </button>
         </div>
       </header>

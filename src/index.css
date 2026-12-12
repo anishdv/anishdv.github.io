@@ -990,8 +990,7 @@ html:not(.has-cur) .cur {
   background: var(--card);
 }
 
-.hero-burger i,
-.burger i {
+.hero-burger i {
   display: block;
   width: 15px;
   height: 1.5px;
@@ -999,13 +998,11 @@ html:not(.has-cur) .cur {
   transition: transform 0.4s var(--ease-hero);
 }
 
-.hero-burger:hover i:first-child,
-.burger:hover i:first-of-type {
+.hero-burger:hover i:first-child {
   transform: translateX(2px);
 }
 
-.hero-burger:hover i:last-child,
-.burger:hover i:last-of-type {
+.hero-burger:hover i:last-child {
   transform: translateX(-2px);
 }
 
@@ -1080,22 +1077,73 @@ html:not(.has-cur) .cur {
 .burger {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   height: 44px;
-  padding: 0 16px;
+  padding: 0 4px 0 18px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: #ffffffe0;
   backdrop-filter: blur(14px);
   font: 560 14px/1 var(--f);
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease);
 }
 
-.burger span {
-  margin-right: 2px;
+.burger-ic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--cream);
+  transition:
+    background-color 0.3s var(--ease),
+    transform 0.4s var(--ease-hero);
 }
 
-.burger i {
+.burger-ic i {
+  position: absolute;
   width: 14px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.45s var(--ease-hero);
+}
+
+.burger-ic i:first-child {
+  transform: translateY(-3px);
+}
+
+.burger-ic i:last-child {
+  transform: translateY(3px);
+}
+
+.burger:hover .burger-ic {
+  background: var(--acc);
+  transform: scale(1.06);
+}
+
+.burger:hover .burger-ic i:first-child {
+  transform: translateY(-3px) scaleX(0.6);
+}
+
+.burger:hover .burger-ic i:last-child {
+  transform: translateY(3px) scaleX(0.6);
+}
+
+.burger[aria-expanded="true"] .burger-ic {
+  background: var(--acc);
+}
+
+.burger[aria-expanded="true"] .burger-ic i:first-child {
+  transform: rotate(45deg);
+}
+
+.burger[aria-expanded="true"] .burger-ic i:last-child {
+  transform: rotate(-45deg);
 }
 
 .hd.menu-on .logo,
