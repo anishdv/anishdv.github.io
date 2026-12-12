@@ -1,6 +1,7 @@
 @import "@fontsource-variable/inter/wght.css";
 @import "@fontsource-variable/spline-sans-mono/wght.css";
 @import "@fontsource/big-shoulders-display/latin-800";
+@import "lenis/dist/lenis.css";
 @import "tailwindcss";
 
 :root {

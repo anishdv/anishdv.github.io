@@ -1,10 +1,35 @@
+import { useEffect, useState } from "react";
+import { getLenis, initSmoothScroll, ScrollTrigger, startReveals } from "./lib/motion";
+
 export default function App() {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    initSmoothScroll();
+    let cancelled = false;
+    document.fonts.ready.then(() => {
+      if (!cancelled) setReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    getLenis()?.start();
+    ScrollTrigger.refresh();
+    return startReveals();
+  }, [ready]);
+
   return (
     <>
       <a className="skip" href="#main">
         Skip to content
       </a>
-      <main id="main" />
+      <main id="main">
+        <span id="top" />
+      </main>
     </>
   );
 }
