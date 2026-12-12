@@ -4,6 +4,7 @@ import { Experience } from "./components/Experience";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Intro } from "./components/Intro";
+import { Projects } from "./components/Projects";
 import { getLenis, initSmoothScroll, ScrollTrigger, startReveals } from "./lib/motion";
 
 export default function App() {
@@ -40,6 +41,7 @@ export default function App() {
         <Hero ready={ready} onMenu={() => setMenuOpen(true)} />
         <Intro />
         <Experience />
+        <Projects />
       </main>
     </>
   );
