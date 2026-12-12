@@ -38,6 +38,7 @@ export function Hero({ ready, onMenu }: { ready: boolean; onMenu: () => void }) 
       openTag.style.top = `${top - 17}px`;
       closeTag.style.left = `${fitted.right - heroBox.left - 38}px`;
       closeTag.style.top = `${fitted.bottom - heroBox.top + 9}px`;
+      hero.style.setProperty("--name-mid", wide ? "0px" : `${fitted.top - heroBox.top + fitted.height * 0.5}px`);
     };
 
     fit();

@@ -2124,8 +2124,10 @@ html:not(.has-cur) .cur {
   }
 
   .hero {
-    --clip-h: max(540px, 70svh);
-    --pw: min(90vw, 600px, calc(var(--clip-h) * 0.66));
+    --clip-base: max(540px, 70svh);
+    --pw: min(90vw, 600px, calc(var(--clip-base) * 0.66));
+    --ph: calc(var(--pw) * 1128 / 873);
+    --clip-h: max(var(--clip-base), calc(var(--name-mid, 0px) + var(--ph)));
   }
 
   .hero-clip {
@@ -2134,7 +2136,7 @@ html:not(.has-cur) .cur {
   }
 
   .hero-portrait-stage {
-    top: calc(var(--clip-h) - var(--pw) * 1128 / 873);
+    top: calc(var(--clip-h) - var(--ph));
     bottom: auto;
     left: 50%;
     width: var(--pw);
