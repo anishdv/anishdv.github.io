@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Cursor } from "./components/Cursor";
 import { getLenis, initSmoothScroll, ScrollTrigger, startReveals } from "./lib/motion";
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
       <a className="skip" href="#main">
         Skip to content
       </a>
+      <Cursor />
       <main id="main">
         <span id="top" />
       </main>

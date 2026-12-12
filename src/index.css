@@ -96,6 +96,81 @@ a {
   transform: none;
 }
 
+/* Custom cursor */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cur,
+  html.has-cur a,
+  html.has-cur button,
+  html.has-cur [tabindex] {
+    cursor: none;
+  }
+}
+
+.cur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147482000;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    width 0.35s var(--ease),
+    height 0.35s var(--ease),
+    margin 0.35s var(--ease),
+    opacity 0.3s var(--ease),
+    background-color 0.3s var(--ease);
+}
+
+.cur.on {
+  opacity: 1;
+}
+
+.cur.inv {
+  background: var(--cream);
+}
+
+.cur.link {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  background: #b8432ce6;
+}
+
+.cur.lab {
+  width: 86px;
+  height: 86px;
+  margin: -43px 0 0 -43px;
+  background: var(--acc);
+}
+
+.cur.lab.acc {
+  background: var(--ink);
+}
+
+.cur span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 600 12.5px/1 var(--f);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease);
+}
+
+.cur.lab span {
+  opacity: 1;
+}
+
+html:not(.has-cur) .cur {
+  display: none;
+}
+
 /* Shared type and buttons */
 .h2 {
   margin: 0;
