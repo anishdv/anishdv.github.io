@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Cursor } from "./components/Cursor";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { Intro } from "./components/Intro";
 import { getLenis, initSmoothScroll, ScrollTrigger, startReveals } from "./lib/motion";
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
       <main id="main">
         <span id="top" />
         <Hero ready={ready} onMenu={() => setMenuOpen(true)} />
+        <Intro />
       </main>
     </>
   );
