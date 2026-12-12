@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Closing } from "./components/Closing";
 import { Cursor } from "./components/Cursor";
 import { Experience } from "./components/Experience";
+import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Intro } from "./components/Intro";
@@ -49,6 +50,7 @@ export default function App() {
         <Recognition />
         <Closing />
       </main>
+      <Footer />
     </>
   );
 }

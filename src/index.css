@@ -1867,3 +1867,125 @@ html:not(.has-cur) .cur {
   font-size: 11px;
 }
 
+/* Footer */
+.ft {
+  position: relative;
+  overflow: hidden;
+  background: var(--acc);
+  color: #fff;
+}
+
+.ft-in {
+  padding-top: clamp(72px, 8vw, 128px);
+  padding-bottom: 24px;
+}
+
+.ft-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 48px;
+}
+
+.ft-mail .mono {
+  color: #ffffffc7;
+}
+
+.ft-big {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 14px;
+  font: 600 clamp(1.8rem, 1rem + 2.6vw, 4.2rem)/1 var(--f);
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+
+.ft-big-ar {
+  width: clamp(44px, 4vw, 64px);
+  height: clamp(44px, 4vw, 64px);
+  background: #fff;
+  color: var(--acc);
+}
+
+.ft-big-ar svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ft-now {
+  margin: 24px 0 0;
+  font-size: 15px;
+}
+
+.ft-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ft-links h2 {
+  margin: 0 0 14px;
+  color: #ffffffb8;
+  font: 450 12.5px/1 var(--fm);
+}
+
+.ft-links ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ft-links a {
+  font-size: 18px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  transition: opacity 0.3s;
+}
+
+.ft-links a:hover {
+  opacity: 0.7;
+}
+
+.ft-word {
+  display: flex;
+  width: max-content;
+  margin: clamp(24px, 2.6vw, 40px) 0 0 -0.045em;
+  clip-path: inset(-60% -10% 0);
+  font: 500 var(--fw, 27vw)/0.78 var(--f);
+  letter-spacing: -0.08em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.ft-word .fwc {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.ft-word .fwc > span {
+  display: inline-block;
+  font-variation-settings: "wght" var(--w, 500);
+  will-change: transform;
+}
+
+.ft-bot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff40;
+  font-size: 13.5px;
+}
+
+.ft-top {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+
