@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Closing } from "./components/Closing";
 import { Cursor } from "./components/Cursor";
 import { Experience } from "./components/Experience";
 import { Header } from "./components/Header";
@@ -46,6 +47,7 @@ export default function App() {
         <Projects />
         <Skills />
         <Recognition />
+        <Closing />
       </main>
     </>
   );
