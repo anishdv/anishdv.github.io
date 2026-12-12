@@ -1,0 +1,12 @@
+.git
+.cursor
+.vscode
+.idea
+node_modules
+dist
+*.log
+*.md
+.env
+.env.*
+.DS_Store
+src/assets
