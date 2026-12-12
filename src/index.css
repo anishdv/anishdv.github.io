@@ -1573,3 +1573,142 @@ html:not(.has-cur) .cur {
   opacity: 0.92;
 }
 
+/* Skills list */
+.sk-list {
+  border-top: 1.5px solid var(--ink);
+}
+
+.sk-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 0.9fr) minmax(0, 1.4fr) 48px;
+  align-items: center;
+  gap: 24px;
+  padding: clamp(22px, 2vw, 32px) 0;
+  border-bottom: 1px solid var(--line);
+  outline: none;
+  transition:
+    color 0.55s var(--ease),
+    opacity 1s var(--ease),
+    transform 1s var(--ease);
+}
+
+.sk-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 -14px;
+  z-index: -1;
+  border-radius: var(--r-2);
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.55s var(--ease);
+}
+
+.sk-row[data-on="true"] {
+  color: #fff;
+}
+
+.sk-row[data-on="true"]::before {
+  transform: scaleY(1);
+}
+
+.sk-row:focus-visible::before {
+  box-shadow: 0 0 0 2px var(--acc);
+}
+
+.sk-n {
+  color: var(--mute);
+  transition: color 0.55s var(--ease);
+}
+
+.sk-row[data-on="true"] .sk-n {
+  color: #ffffff8c;
+}
+
+.sk-row h3 {
+  margin: 0;
+  font: 620 clamp(1.9rem, 1rem + 2.4vw, 4rem)/0.95 var(--f);
+  letter-spacing: -0.06em;
+  transition: transform 0.7s var(--ease);
+}
+
+.sk-row[data-on="true"] h3 {
+  transform: translateX(12px);
+}
+
+.sk-items {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: clamp(15px, 0.35vw + 12px, 18px);
+  line-height: 1.55;
+  letter-spacing: -0.012em;
+  transition: color 0.55s var(--ease);
+}
+
+.sk-items i {
+  color: var(--acc);
+  font-style: normal;
+}
+
+.sk-row[data-on="true"] .sk-items {
+  color: #ffffffd9;
+}
+
+.sk-ic {
+  justify-self: end;
+  width: 30px;
+  height: 30px;
+  color: var(--mute);
+  transition:
+    transform 0.8s var(--ease),
+    color 0.4s var(--ease);
+}
+
+.sk-row[data-on="true"] .sk-ic {
+  color: var(--acc-2);
+  transform: rotate(-10deg) scale(1.2);
+}
+
+
+.mq {
+  margin-top: clamp(48px, 5vw, 80px);
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.mq-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.mq:hover .mq-track {
+  animation-play-state: paused;
+}
+
+.mq-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 30px;
+  color: var(--ink-2);
+  font: 560 20px/1 var(--f);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.mq-item svg {
+  width: 24px;
+  height: 24px;
+  color: var(--acc);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+

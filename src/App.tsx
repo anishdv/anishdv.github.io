@@ -5,6 +5,7 @@ import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Intro } from "./components/Intro";
 import { Projects } from "./components/Projects";
+import { Skills } from "./components/Skills";
 import { getLenis, initSmoothScroll, ScrollTrigger, startReveals } from "./lib/motion";
 
 export default function App() {
@@ -42,6 +43,7 @@ export default function App() {
         <Intro />
         <Experience />
         <Projects />
+        <Skills />
       </main>
     </>
   );
