@@ -1,3 +1,5 @@
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 export const profile = {
   firstName: "Anish",
   lastName: "Devnani",
@@ -8,13 +10,13 @@ export const profile = {
   email: "anishworkmails@gmail.com",
   linkedin: "https://www.linkedin.com/in/anish-devnani",
   github: "https://github.com/anishdv",
-  resumeHref: "/Anish_Devnani_Resume.pdf",
+  resumeHref: asset("Anish_Devnani_Resume.pdf"),
   images: {
-    cutout: "/img/portrait-cutout.webp",
-    cutoutSmall: "/img/portrait-cutout-sm.webp",
-    illustration: "/img/portrait-illustration.webp",
-    photo: "/img/anish.webp",
-    avatar: "/img/anish-avatar.jpg",
+    cutout: asset("img/portrait-cutout.webp"),
+    cutoutSmall: asset("img/portrait-cutout-sm.webp"),
+    illustration: asset("img/portrait-illustration.webp"),
+    photo: asset("img/anish.webp"),
+    avatar: asset("img/anish-avatar.jpg"),
   },
   copyrightYear: 2026,
   kicker: "Software Engineer at Cisco",
