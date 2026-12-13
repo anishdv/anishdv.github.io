@@ -2114,6 +2114,14 @@ html:not(.has-cur) .cur {
   will-change: transform;
 }
 
+@media (max-width: 600px) {
+  .ft-big {
+    gap: 12px;
+    font-size: min(1.8rem, calc((100vw - 2 * var(--gut) - 56px) / 13));
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 900px), (hover: none) {
   .ft-word {
     display: none;
