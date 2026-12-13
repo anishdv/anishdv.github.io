@@ -2114,6 +2114,16 @@ html:not(.has-cur) .cur {
   will-change: transform;
 }
 
+@media (max-width: 900px), (hover: none) {
+  .ft-word {
+    display: none;
+  }
+
+  .ft-bot {
+    margin-top: 44px;
+  }
+}
+
 .ft-bot {
   display: flex;
   flex-wrap: wrap;
