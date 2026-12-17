@@ -562,9 +562,9 @@ html:not(.has-cur) .cur {
 
 .hero-avatar,
 .logo-av {
-  width: 32px;
-  height: 40px;
-  border-radius: 9px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
   object-fit: cover;
   object-position: 50% 30%;
 }
@@ -916,9 +916,8 @@ html:not(.has-cur) .cur {
 }
 
 .logo .logo-av {
-  width: 26px;
-  height: 32px;
-  border-radius: 8px;
+  width: 30px;
+  height: 30px;
 }
 
 .nav {
@@ -2074,6 +2073,10 @@ html:not(.has-cur) .cur {
 
   .hero-cards {
     inset: 0 12px;
+  }
+
+  .hc[style*="--top-m"] {
+    top: var(--top-m) !important;
   }
 
   .hero-sun {

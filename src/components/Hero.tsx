@@ -6,8 +6,8 @@ import { PillLink, TextLink } from "./ui";
 type Card = { k: string; v: string; dark?: boolean; pos: CSSProperties; from: [number, number, number]; tilt: number; depth: number };
 
 const cards: Card[] = [
-  { k: "Workflow engine", v: "500 tasks/s", pos: { left: "4%", top: "20%" }, from: [340, 240, 40], tilt: -6, depth: 1 },
-  { k: "Core stack", v: "Go · Python", dark: true, pos: { right: "4%", top: "16%" }, from: [-200, 280, -40], tilt: 5, depth: 0.6 },
+  { k: "B.Tech", v: "PEC Chandigarh", pos: { left: "4%", top: "20%", "--top-m": "25%" } as CSSProperties, from: [340, 240, 40], tilt: -6, depth: 1 },
+  { k: "Languages", v: "Python · JavaScript · C++", dark: true, pos: { right: "4%", top: "16%", "--top-m": "7%" } as CSSProperties, from: [-200, 280, -40], tilt: 5, depth: 0.6 },
   { k: "Database", v: "PostgreSQL", pos: { right: "0%", top: "47%" }, from: [-240, 0, -30], tilt: -4, depth: 1.3 },
   { k: "AI tooling", v: "RAG · MCP", dark: true, pos: { left: "0%", top: "53%" }, from: [330, -40, 35], tilt: 4, depth: 0.8 },
   { k: "At Cisco", v: "2 years", pos: { right: "20%", top: "72%" }, from: [-120, -220, -20], tilt: 3, depth: 1.1 },
