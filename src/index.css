@@ -518,11 +518,13 @@ html:not(.has-cur) .cur {
   letter-spacing: -0.02em;
 }
 
-.hero-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+.hero-avatar,
+.logo-av {
+  width: 32px;
+  height: 40px;
+  border-radius: 9px;
   object-fit: cover;
+  object-position: 50% 30%;
 }
 
 .hero-pnav {
@@ -548,7 +550,7 @@ html:not(.has-cur) .cur {
 }
 
 .hero-burger {
-  display: grid;
+  display: none;
   place-content: center;
   gap: 4px;
   width: 42px;
@@ -833,7 +835,7 @@ html:not(.has-cur) .cur {
   align-items: center;
   gap: 10px;
   margin-right: auto;
-  padding: 5px 16px 5px 5px;
+  padding: 5px 16px 5px 7px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: #ffffffd1;
@@ -843,10 +845,10 @@ html:not(.has-cur) .cur {
   letter-spacing: -0.02em;
 }
 
-.logo-av {
-  width: 30px;
-  height: 30px;
-  box-shadow: none;
+.logo .logo-av {
+  width: 26px;
+  height: 32px;
+  border-radius: 8px;
 }
 
 .nav {
@@ -872,7 +874,7 @@ html:not(.has-cur) .cur {
 }
 
 .burger {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 12px;
   height: 44px;
@@ -1889,28 +1891,6 @@ html:not(.has-cur) .cur {
   opacity: 0.7;
 }
 
-.ft-word {
-  display: flex;
-  width: max-content;
-  margin: clamp(24px, 2.6vw, 40px) 0 0 -0.045em;
-  clip-path: inset(-60% -10% 0);
-  font: 500 var(--fw, 27vw)/0.78 var(--f);
-  letter-spacing: -0.08em;
-  white-space: nowrap;
-  user-select: none;
-}
-
-.ft-word .fwc {
-  display: inline-block;
-  vertical-align: top;
-}
-
-.ft-word .fwc > span {
-  display: inline-block;
-  font-variation-settings: "wght" var(--w, 500);
-  will-change: transform;
-}
-
 @media (max-width: 600px) {
   .ft-big {
     gap: 12px;
@@ -1919,22 +1899,12 @@ html:not(.has-cur) .cur {
   }
 }
 
-@media (max-width: 900px), (hover: none) {
-  .ft-word {
-    display: none;
-  }
-
-  .ft-bot {
-    margin-top: 44px;
-  }
-}
-
 .ft-bot {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 16px;
-  margin-top: 20px;
+  margin-top: clamp(44px, 6vw, 88px);
   padding-top: 18px;
   border-top: 1px solid #ffffff40;
   font-size: 13.5px;
@@ -1952,6 +1922,10 @@ html:not(.has-cur) .cur {
 @media (max-width: 1100px) {
   .nav {
     display: none;
+  }
+
+  .burger {
+    display: inline-flex;
   }
 }
 
@@ -1993,6 +1967,10 @@ html:not(.has-cur) .cur {
 
   .hero-pnav > a {
     display: none;
+  }
+
+  .hero-burger {
+    display: grid;
   }
 
   .hero-meta {
