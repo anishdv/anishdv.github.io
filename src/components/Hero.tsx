@@ -1,18 +1,24 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { navLinks, profile } from "../data/content";
-import { finePointer, getLenis, gsap, reduceMotion } from "../lib/motion";
+import { finePointer, gsap, reduceMotion } from "../lib/motion";
 import { PillLink, TextLink } from "./ui";
 
-const ringText = "BACKEND SYSTEMS ✦ DURABLE WORKFLOWS ✦ DISTRIBUTED APPS ✦ AI DEVELOPER TOOLS ✦ GO · PYTHON · POSTGRES ✦";
+type Card = { k: string; v: string; dark?: boolean; pos: CSSProperties; from: [number, number, number]; tilt: number; depth: number };
+
+const cards: Card[] = [
+  { k: "Workflow engine", v: "500 tasks/s", pos: { left: "4%", top: "20%" }, from: [340, 240, 40], tilt: -6, depth: 1 },
+  { k: "Core stack", v: "Go · Python", dark: true, pos: { right: "4%", top: "16%" }, from: [-200, 280, -40], tilt: 5, depth: 0.6 },
+  { k: "Database", v: "PostgreSQL", pos: { right: "0%", top: "47%" }, from: [-240, 0, -30], tilt: -4, depth: 1.3 },
+  { k: "AI tooling", v: "RAG · MCP", dark: true, pos: { left: "0%", top: "53%" }, from: [330, -40, 35], tilt: 4, depth: 0.8 },
+  { k: "At Cisco", v: "2 years", pos: { right: "20%", top: "72%" }, from: [-120, -220, -20], tilt: 3, depth: 1.1 },
+];
 
 function istTime() {
   return new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
 }
 
 export function Hero({ ready, onMenu }: { ready: boolean; onMenu: () => void }) {
-  const ringRef = useRef<SVGSVGElement>(null);
-  const sunRef = useRef<HTMLDivElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   const [time, setTime] = useState(istTime);
 
   useEffect(() => {
@@ -21,12 +27,9 @@ export function Hero({ ready, onMenu }: { ready: boolean; onMenu: () => void }) 
   }, []);
 
   useEffect(() => {
-    const ring = ringRef.current;
-    const sun = sunRef.current;
-    const portrait = portraitRef.current;
-    if (!ring || !sun || !portrait || reduceMotion) return;
+    const stage = stageRef.current;
+    if (!stage || reduceMotion || !finePointer) return;
 
-    let angle = 0;
     let targetX = 0;
     let targetY = 0;
     let x = 0;
@@ -35,17 +38,14 @@ export function Hero({ ready, onMenu }: { ready: boolean; onMenu: () => void }) 
       targetX = event.clientX / innerWidth - 0.5;
       targetY = event.clientY / innerHeight - 0.5;
     };
-    const tick = (_time: number, delta: number) => {
-      const velocity = Math.min(Math.abs(getLenis()?.velocity ?? 0), 60);
-      angle = (angle + (0.012 + velocity * 0.004) * delta) % 360;
-      ring.style.transform = `rotate(${angle}deg)`;
+    const tick = () => {
       x += (targetX - x) * 0.06;
       y += (targetY - y) * 0.06;
-      sun.style.transform = `translate(${x * -22}px, ${y * -14}px)`;
-      portrait.style.transform = `translateX(${x * 14}px)`;
+      stage.style.setProperty("--px", x.toFixed(4));
+      stage.style.setProperty("--py", y.toFixed(4));
     };
 
-    if (finePointer) addEventListener("pointermove", onMove);
+    addEventListener("pointermove", onMove);
     gsap.ticker.add(tick);
     return () => {
       removeEventListener("pointermove", onMove);
@@ -56,6 +56,8 @@ export function Hero({ ready, onMenu }: { ready: boolean; onMenu: () => void }) 
   return (
     <div className={`hero-wrap ${ready ? "is-in" : ""}`}>
       <section className="hero" aria-label="Introduction">
+        <div className="hero-floor" aria-hidden="true" />
+
         <div className="hero-top">
           <a className="hero-logo" href="#top">
             <img className="hero-avatar" src={profile.images.avatar} alt="" width={34} height={34} />
@@ -77,43 +79,39 @@ export function Hero({ ready, onMenu }: { ready: boolean; onMenu: () => void }) 
           </nav>
         </div>
 
-        <p className="hero-meta hero-meta-l mono">
-          Now
-          <b>
-            {profile.title} at {profile.company}
-          </b>
-        </p>
-        <p className="hero-meta hero-meta-r mono">
-          Based in
-          <b>
-            {profile.location} · {time} IST
-          </b>
-        </p>
-
-        <div className="hero-stage" aria-hidden="true">
-          <div className="hero-ring-wrap">
-            <svg ref={ringRef} className="hero-ring" viewBox="0 0 760 760">
-              <defs>
-                <path id="hero-ring-path" d="M380,380 m-345,0 a345,345 0 1,1 690,0 a345,345 0 1,1 -690,0" />
-              </defs>
-              <text>
-                <textPath href="#hero-ring-path" textLength="2150" lengthAdjust="spacing">
-                  {ringText}
-                </textPath>
-              </text>
-            </svg>
-          </div>
-          <div className="hero-sun-wrap">
-            <div ref={sunRef} className="hero-sun" />
+        <div className="hero-copy">
+          <p className="hero-kicker mono">
+            {profile.title} · {profile.company}
+          </p>
+          <h1>
+            <span className="hn-l">
+              <span>Systems,</span>
+            </span>
+            <span className="hn-l">
+              <em>shipped.</em>
+            </span>
+          </h1>
+          <div className="hero-side">
+            <p>I design durable workflows, distributed services and AI-assisted developer tools, then make sure they survive production.</p>
+            <div className="hero-actions">
+              <PillLink href="#work" variant="light">
+                View my work
+              </PillLink>
+              <TextLink href="#contact">Get in touch</TextLink>
+            </div>
+            <p className="hero-loc mono">
+              {profile.location} · {time} IST
+            </p>
           </div>
         </div>
 
-        <div className="hero-portrait-stage">
-          <div ref={portraitRef} className="hero-portrait">
+        <div ref={stageRef} className="hero-stage">
+          <div className="hero-sun" aria-hidden="true" />
+          <div className="hero-portrait">
             <img
               src={profile.images.cutout}
               srcSet={`${profile.images.cutoutSmall} 437w, ${profile.images.cutout} 873w`}
-              sizes="(max-width: 900px) 80vw, 40vw"
+              sizes="(max-width: 900px) 70vw, 36vw"
               width={873}
               height={1128}
               alt={`Illustrated portrait of ${profile.firstName} ${profile.lastName}`}
@@ -121,28 +119,31 @@ export function Hero({ ready, onMenu }: { ready: boolean; onMenu: () => void }) 
               draggable={false}
             />
           </div>
-        </div>
-
-        <div className="hero-name">
-          <p className="mono">Hello, I'm</p>
-          <h1 aria-label={`${profile.firstName} ${profile.lastName}, ${profile.title}`}>
-            <span className="hn-l" aria-hidden="true">
-              <span>{profile.firstName}</span>
-            </span>
-            <span className="hn-l" aria-hidden="true">
-              <em>{profile.lastName}.</em>
-            </span>
-          </h1>
-        </div>
-
-        <div className="hero-side">
-          <p>I build reliable backend systems, durable workflows and AI-assisted developer tools.</p>
-          <div className="hero-actions">
-            <PillLink href="#work" variant="ink">
-              View my work
-            </PillLink>
-            <TextLink href="#contact">Say hello</TextLink>
-          </div>
+          <div className="hero-fade" aria-hidden="true" />
+          <ul className="hero-cards" aria-label="Highlights">
+            {cards.map((card, index) => (
+              <li
+                key={card.k}
+                className={`hc ${card.dark ? "hc-dk" : ""}`}
+                style={
+                  {
+                    ...card.pos,
+                    "--fx": `${card.from[0]}px`,
+                    "--fy": `${card.from[1]}px`,
+                    "--ry": `${card.from[2]}deg`,
+                    "--r": `${card.tilt}deg`,
+                    "--z": card.depth,
+                    "--d": `${1.05 + index * 0.14}s`,
+                  } as CSSProperties
+                }
+              >
+                <div className="hc-in">
+                  <span className="mono">{card.k}</span>
+                  <b>{card.v}</b>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>

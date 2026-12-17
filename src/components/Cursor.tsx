@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { finePointer, gsap, reduceMotion } from "../lib/motion";
 
-const darkSurfaces = ".mnav, .closing, .cv-card, .wkc:nth-child(2) .wkc-in, .sk-row[data-on='true'], .hd.menu-on";
+const darkSurfaces = ".hero, .mnav, .closing, .cv-card, .wkc:nth-child(2) .wkc-in, .sk-row[data-on='true'], .hd.menu-on";
+const lightSurfaces = ".btn-light";
 const accentSurfaces = ".b2-0";
 
 export function Cursor() {
@@ -27,7 +28,7 @@ export function Cursor() {
     const onLeave = () => dot.classList.remove("on");
     const onOver = (event: PointerEvent) => {
       const target = event.target as Element | null;
-      dot.classList.toggle("inv", Boolean(target?.closest(darkSurfaces)));
+      dot.classList.toggle("inv", Boolean(target?.closest(darkSurfaces) && !target.closest(lightSurfaces)));
       dot.classList.toggle("acc", Boolean(target?.closest(accentSurfaces)));
       const labelled = target?.closest<HTMLElement>("[data-cur]");
       if (labelled) {
