@@ -1,65 +1,51 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navLinks, profile } from "../data/content";
-import { gsap, reduceMotion } from "../lib/motion";
-import { Arrow } from "./ui";
+import { finePointer, getLenis, gsap, reduceMotion } from "../lib/motion";
+import { PillLink, TextLink } from "./ui";
 
-const isWide = () => innerWidth > 900;
+const ringText = "BACKEND SYSTEMS ✦ DURABLE WORKFLOWS ✦ DISTRIBUTED APPS ✦ AI DEVELOPER TOOLS ✦ GO · PYTHON · POSTGRES ✦";
+
+function istTime() {
+  return new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
+}
 
 export function Hero({ ready, onMenu }: { ready: boolean; onMenu: () => void }) {
-  const heroRef = useRef<HTMLElement>(null);
-  const panelRef = useRef<HTMLElement>(null);
-  const nameRef = useRef<HTMLHeadingElement>(null);
+  const ringRef = useRef<SVGSVGElement>(null);
+  const sunRef = useRef<HTMLDivElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
-  const openTagRef = useRef<HTMLSpanElement>(null);
-  const closeTagRef = useRef<HTMLSpanElement>(null);
+  const [time, setTime] = useState(istTime);
 
   useEffect(() => {
-    const hero = heroRef.current;
-    const panel = panelRef.current;
-    const name = nameRef.current;
-    const openTag = openTagRef.current;
-    const closeTag = closeTagRef.current;
-    if (!hero || !panel || !name || !openTag || !closeTag) return;
-
-    const fit = () => {
-      const pad = parseFloat(getComputedStyle(hero).getPropertyValue("--pad")) || 28;
-      const wide = isWide();
-      const available = wide ? hero.clientWidth - panel.offsetWidth - pad * 3 : hero.clientWidth - pad * 2;
-      const top = wide ? pad + 92 : 96;
-      const maxHeight = wide ? Math.min(hero.clientHeight * 0.5, hero.clientHeight - top - 230) : innerHeight * 0.22;
-      name.style.fontSize = "100px";
-      const box = name.getBoundingClientRect();
-      name.style.fontSize = `${Math.min((100 * available) / box.width, (100 * maxHeight) / box.height)}px`;
-      name.style.left = `${pad}px`;
-      name.style.top = `${top}px`;
-      const fitted = name.getBoundingClientRect();
-      const heroBox = hero.getBoundingClientRect();
-      openTag.style.left = `${pad}px`;
-      openTag.style.top = `${top - 17}px`;
-      closeTag.style.left = `${fitted.right - heroBox.left - 38}px`;
-      closeTag.style.top = `${fitted.bottom - heroBox.top + 9}px`;
-      hero.style.setProperty("--name-mid", wide ? "0px" : `${fitted.top - heroBox.top + fitted.height * 0.5}px`);
-    };
-
-    fit();
-    document.fonts.ready.then(fit);
-    addEventListener("resize", fit);
-    return () => removeEventListener("resize", fit);
+    const id = setInterval(() => setTime(istTime()), 30_000);
+    return () => clearInterval(id);
   }, []);
 
   useEffect(() => {
+    const ring = ringRef.current;
+    const sun = sunRef.current;
     const portrait = portraitRef.current;
-    if (!portrait || reduceMotion) return;
-    let target = 0;
-    let current = 0;
+    if (!ring || !sun || !portrait || reduceMotion) return;
+
+    let angle = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let x = 0;
+    let y = 0;
     const onMove = (event: PointerEvent) => {
-      target = event.clientX / innerWidth - 0.5;
+      targetX = event.clientX / innerWidth - 0.5;
+      targetY = event.clientY / innerHeight - 0.5;
     };
-    const tick = () => {
-      current += (target - current) * 0.06;
-      if (isWide()) portrait.style.transform = `translateX(${current * 18}px) rotateY(${current * 10}deg)`;
+    const tick = (_time: number, delta: number) => {
+      const velocity = Math.min(Math.abs(getLenis()?.velocity ?? 0), 60);
+      angle = (angle + (0.012 + velocity * 0.004) * delta) % 360;
+      ring.style.transform = `rotate(${angle}deg)`;
+      x += (targetX - x) * 0.06;
+      y += (targetY - y) * 0.06;
+      sun.style.transform = `translate(${x * -22}px, ${y * -14}px)`;
+      portrait.style.transform = `translateX(${x * 14}px)`;
     };
-    addEventListener("pointermove", onMove);
+
+    if (finePointer) addEventListener("pointermove", onMove);
     gsap.ticker.add(tick);
     return () => {
       removeEventListener("pointermove", onMove);
@@ -67,27 +53,59 @@ export function Hero({ ready, onMenu }: { ready: boolean; onMenu: () => void }) 
     };
   }, []);
 
-  const letters = profile.firstName.toUpperCase().split("");
-
   return (
     <div className={`hero-wrap ${ready ? "is-in" : ""}`}>
-      <section ref={heroRef} className="hero" aria-label="Introduction">
-        <div className="hero-glow" />
-        <div className="hero-haze" />
-        <div className="hero-clip">
-          <h1 ref={nameRef} className="hero-name" aria-label={`${profile.firstName} ${profile.lastName}, ${profile.title}`}>
-            {letters.map((letter, index) => (
-              <span key={index} aria-hidden="true" style={{ transitionDelay: `${index * 50}ms` }}>
-                {letter}
-              </span>
+      <section className="hero" aria-label="Introduction">
+        <div className="hero-top">
+          <a className="hero-logo" href="#top">
+            <img className="hero-avatar" src={profile.images.avatar} alt="" width={34} height={34} />
+            {profile.firstName} {profile.lastName}
+          </a>
+          <nav className="hero-pnav" aria-label="Main">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
             ))}
-          </h1>
-          <span ref={openTagRef} className="hero-tag" aria-hidden="true">
-            &lt;h1&gt;
-          </span>
-          <span ref={closeTagRef} className="hero-tag" aria-hidden="true">
-            &lt;/h1&gt;
-          </span>
+            <PillLink href={profile.resumeHref} download="Anish_Devnani_Resume.pdf" variant="acc" className="btn-sm hero-cv">
+              Résumé
+            </PillLink>
+            <button className="hero-burger" type="button" aria-label="Open menu" onClick={onMenu}>
+              <i />
+              <i />
+            </button>
+          </nav>
+        </div>
+
+        <p className="hero-meta hero-meta-l mono">
+          Now
+          <b>
+            {profile.title} at {profile.company}
+          </b>
+        </p>
+        <p className="hero-meta hero-meta-r mono">
+          Based in
+          <b>
+            {profile.location} · {time} IST
+          </b>
+        </p>
+
+        <div className="hero-stage" aria-hidden="true">
+          <div className="hero-ring-wrap">
+            <svg ref={ringRef} className="hero-ring" viewBox="0 0 760 760">
+              <defs>
+                <path id="hero-ring-path" d="M380,380 m-345,0 a345,345 0 1,1 690,0 a345,345 0 1,1 -690,0" />
+              </defs>
+              <text>
+                <textPath href="#hero-ring-path" textLength="2150" lengthAdjust="spacing">
+                  {ringText}
+                </textPath>
+              </text>
+            </svg>
+          </div>
+          <div className="hero-sun-wrap">
+            <div ref={sunRef} className="hero-sun" />
+          </div>
         </div>
 
         <div className="hero-portrait-stage">
@@ -105,81 +123,27 @@ export function Hero({ ready, onMenu }: { ready: boolean; onMenu: () => void }) 
           </div>
         </div>
 
-        <a className="hero-logo" href="#top">
-          <img className="hero-avatar" src={profile.images.avatar} alt="" width={34} height={34} />
-          {profile.firstName}
-        </a>
-
-        <div className="hero-lede">
-          <p className="hero-role">
-            <i />
-            {profile.title} · {profile.company}
-          </p>
-          <div className="hero-actions">
-            <a className="hero-cta" href="#work">
-              View my work
-              <Arrow className="hero-arw" />
-            </a>
-            <a className="hero-link" href="#contact">
-              Get in touch
-            </a>
-          </div>
-          <p className="hero-proof">
-            2+ years building at Cisco
-          </p>
+        <div className="hero-name">
+          <p className="mono">Hello, I'm</p>
+          <h1 aria-label={`${profile.firstName} ${profile.lastName}, ${profile.title}`}>
+            <span className="hn-l" aria-hidden="true">
+              <span>{profile.firstName}</span>
+            </span>
+            <span className="hn-l" aria-hidden="true">
+              <em>{profile.lastName}.</em>
+            </span>
+          </h1>
         </div>
 
-        <aside ref={panelRef} className="hero-panel">
-          <div className="hero-pbody">
-            <p className="hero-intro">
-              Hi, I'm <em>{profile.firstName}</em>. I build <em>reliable</em> backend systems, durable workflows and AI-assisted developer tools.
-            </p>
-            <ul className="hero-traits">
-              <li>Distributed systems</li>
-              <li>Crash-safe workflows</li>
-              <li>RAG and MCP tooling</li>
-            </ul>
-            <div className="hero-cv">
-              <p>Résumé</p>
-              <a className="hero-cv-card" href={profile.resumeHref} download="Anish_Devnani_Resume.pdf">
-                <span className="hero-cv-tx">
-                  <b>
-                    {profile.firstName} {profile.lastName}
-                  </b>
-                  <span>
-                    {profile.title} · {profile.company} Systems
-                  </span>
-                </span>
-                <span className="hero-cv-btn">
-                  Download résumé
-                  <Arrow className="hero-arw" />
-                </span>
-              </a>
-              <a className="hero-cv-view" href={profile.resumeHref} target="_blank" rel="noopener noreferrer">
-                View PDF · {profile.location}
-              </a>
-            </div>
-            <div className="hero-pfoot">
-              <p className="hero-label">
-                <i />
-                Open to opportunities
-              </p>
-              <p className="hero-when">Full-time · Backend / Platform</p>
-            </div>
+        <div className="hero-side">
+          <p>I build reliable backend systems, durable workflows and AI-assisted developer tools.</p>
+          <div className="hero-actions">
+            <PillLink href="#work" variant="ink">
+              View my work
+            </PillLink>
+            <TextLink href="#contact">Say hello</TextLink>
           </div>
-        </aside>
-
-        <nav className="hero-pnav" aria-label="Main">
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href}>
-              {link.label}
-            </a>
-          ))}
-          <button className="hero-burger" type="button" aria-label="Open menu" onClick={onMenu}>
-            <i />
-            <i />
-          </button>
-        </nav>
+        </div>
       </section>
     </div>
   );
